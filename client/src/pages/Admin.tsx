@@ -10,12 +10,18 @@ import { FaStar } from "react-icons/fa";
 import { FaPen } from "react-icons/fa6";
 import { FaPowerOff } from "react-icons/fa";
 
+enum DashboardCategory{
+    UPDATE = "update",
+    MESSAGE = "message",
+    STAT = "stat"
+}
 
 export default function Admin(){
     // const [isOpenSideBar, setIsOpenSideBar] = React.useState<boolean>(false)
     // const [users, setUsers] = React.useState<User>();
     // const [loading, setLoading] = React.useState<boolean>(true);
     // const [error, setError] = React.useState<string | null>(null);
+    const [dashboardCategory, setDashboardCategory] = React.useState<DashboardCategory>(DashboardCategory.UPDATE)
 
     const {user, logout, checkingAuth} = useAuth();
     const navigate = useNavigate();
@@ -40,23 +46,63 @@ export default function Admin(){
     if (!user){
         return null;
     }
+
+    const DashboardButtons = (
+
+        <div className="flex flex-row mx-auto gap-2
+                        md:flex md:flex-col md:items-center md:m-auto md:gap-10"
+        >
+            <button className={`hover:text-masabrown hover:font-bold
+                                ${dashboardCategory == "update" ? 'font-bold' : ''}`
+                            }
+                    onClick={() => setDashboardCategory(DashboardCategory.UPDATE)}
+                    aria-label="Update"
+            >
+                Modifications
+            </button>
+
+            <button className={`hover:text-masabrown hover:font-bold
+                                ${dashboardCategory == "message" ? 'font-bold' : ''}`
+                            }
+                    onClick={() => setDashboardCategory(DashboardCategory.MESSAGE)}
+                    aria-label="Message"
+            >
+                Messages
+            </button>
+
+            <button className={`hover:text-masabrown hover:font-bold
+                                ${dashboardCategory == "stat" ? 'font-bold' : ''}`
+                            }
+                    onClick={() => setDashboardCategory(DashboardCategory.STAT)}
+                    aria-label="Stat"
+            >
+                Statistiques
+            </button>
+        </div>
+
+    )
     
     return (
         <div className="md:pt-16 md:p-0 md:flex md:flex-row md:gap-2 py-14 px-2">
-            <aside className="flex md:sticky md:top-0 md:left-0 md:w-full md:h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-4rem)] md:bg-blue-200">
-                <div className="hidden md:flex md:bg-green md:text-black">
-                    <p>yo side</p>
+
+            {/* Desktop sidebar */}
+            <aside className="hidden md:flex md:flex-col md:sticky md:top-0 md:left-0 md:w-full md:h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-4rem)] md:text-masabrown md:bg-masabeige">
+                <p className="flex mx-auto font-bold text-masabrown/50 py-2">
+                    Menu
+                </p>
+                <hr className="w-[70%] mx-auto text-masabrown/0 bg-masabrown/50 h-1"></hr>
+
+                {/* Boutons */}
+                <div className="flex flex-col items-center m-auto">
+                    {/* yo side */}
+                    {/* {dashboardCategory} */}
+
+                    {DashboardButtons}
 
                 </div>
-
-                    {/* <button className="flex justify-end hover:text-masabeige/70 md:hidden"
-                            onClick={() => setIsOpenSideBar(true)}
-                            aria-label="Menu"
-                    >
-                        ☰
-                    </button> */}
             </aside>
            
+           {/* Main space */}
             <div className="flex flex-col gap-2">
 
                 {/* user informations */}
@@ -81,7 +127,7 @@ export default function Admin(){
                             <p>{user.email}</p>
                         </div>
 
-                        {/* Deconnection */}
+                        {/* Disconnection */}
                         <button
                             onClick={async () => {
                                 await logout();
@@ -95,30 +141,21 @@ export default function Admin(){
                     </div>
 
                     <div className="flex flex-row text-xs gap-2 md:text-sm">
-                        {/* <div> */}
                         <p className="flex flex-1 items-center"> <FaStar/> {user.role}</p>
-                        {/* </div> */}
 
                         <p> Crée le: 12/23/32</p>
-                    </div>
-
-                    {/* ) : null }  */}
-                    
+                    </div>                    
                 </div>
 
 
+                {/* Mobile sidebar */}
+                <div className="flex flex-row overflow-x-auto no-scrollbar items-center border-y-1 border-masabeige text-xs text-masabrown/80 p-1 gap-2 
+                        md:hidden"
+                >
+                    {DashboardButtons}
+                </div>
+
                 admin
-
-
-                {/* <button
-                    onClick={async () => {
-                        await logout();
-                        navigate('/admin/login');
-                    }}
-                    className="bg-masabrown hover:bg-masabrown/50 text-white px-4 py-2 rounded text-sm"
-                    >
-                    Se déconnecter
-                </button> */}
             </div>
         </div>
     )
