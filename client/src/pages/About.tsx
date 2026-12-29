@@ -52,7 +52,7 @@ export default function About(){
                                         className="bg-masabrown/80 text-masabeige rounded-sm my-2 p-1 hover:bg-masabrown">
                                     {isAboutModalOpen ? "Modification en cours..." : "Modifier"}
                                 </button>
-                            )}
+                                )}
                             </div>
 
 
