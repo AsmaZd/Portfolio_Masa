@@ -9,6 +9,9 @@ import logoMasa from '../assets/logos/logo.svg'
 import { FaStar } from "react-icons/fa";
 import { FaPen } from "react-icons/fa6";
 import { FaPowerOff } from "react-icons/fa";
+import Card from "../components/cards/Card";
+import ArtworkCreateModal from "../components/create/ArtworkCreateModel";
+import type { Artwork } from "../types/artwork";
 
 enum DashboardCategory{
     UPDATE = "update",
@@ -22,6 +25,11 @@ export default function Admin(){
     // const [loading, setLoading] = React.useState<boolean>(true);
     // const [error, setError] = React.useState<string | null>(null);
     const [dashboardCategory, setDashboardCategory] = React.useState<DashboardCategory>(DashboardCategory.UPDATE)
+    const [isCreateArtworkOpen, setIsCreateArtworkOpen] = React.useState<boolean>(false);
+    const [artworks, setArtworks] = React.useState<Artwork[]>([]);
+    const [feedback, setFeedback] = React.useState<"success" | "error" | null>(null)
+
+
 
     const {user, logout, checkingAuth} = useAuth();
     const navigate = useNavigate();
@@ -83,10 +91,10 @@ export default function Admin(){
     )
     
     return (
-        <div className="md:pt-16 md:p-0 md:flex md:flex-row md:gap-2 py-14 px-2">
+        <div className="md:pt-16 md:p-0 md:flex md:flex-row md:min-h-dvh md:items-stretch py-14 px-2">
 
             {/* Desktop sidebar */}
-            <aside className="hidden md:flex md:flex-col md:sticky md:top-0 md:left-0 md:w-full md:h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-4rem)] md:text-masabrown md:bg-masabeige">
+            <aside className="hidden md:flex md:flex-col md:sticky md:self-start md:top-16 md:shrink-0 md:w-1/5 md:h-[calc(100dvh-4rem)] md:text-masabrown md:bg-masabeige">
                 <p className="flex mx-auto font-bold text-masabrown/50 py-2">
                     Menu
                 </p>
@@ -103,7 +111,7 @@ export default function Admin(){
             </aside>
            
            {/* Main space */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col flex-1 min-w-0 gap-4 md:mx-2">
 
                 {/* user informations */}
                 <div className="bg-masabrown/70 text-yellow-950 rounded-lg p-2 md:w-3/4 md:mx-auto md:mt-6">
@@ -155,7 +163,76 @@ export default function Admin(){
                     {DashboardButtons}
                 </div>
 
-                admin
+                {/* Dashboard content */}
+                <div className="">
+
+                    {/* Update */}
+                    {dashboardCategory === DashboardCategory.UPDATE && (
+                        <div className="flex flex-col bg-red-100 gap-4
+                                        md:grid md:grid-cols-2 md:items-center md:gap-10"
+                        >
+
+                            {/* Add new artwork */}
+                            <div className="flex flex-col mx-auto p-2 bg-masabrown/20 gap-2 md:w-[80%] md:p-4">
+                                <p className="mx-auto text-masabrown/80 font-bold">
+                                    Ajouter une nouvelle oeuvre
+                                </p>
+
+                                <div className="w-[80%] mx-auto md:w-2/3">
+                                    <div className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] text-white bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
+                                        <img src={logoMasa} alt={"illustration_image"} 
+                                            loading="lazy" 
+                                            className="w-full aspect-[6/5] object-contain bg-masabrown/50 inset-shadow-sm/40 inset-shadow-masabrown"></img>
+
+                                        <div className="flex flex-col flex-1 gap-1 p-2">
+                                            <h1 className="font-bold text-masabrown md:text-xl"> Titre </h1>
+                                            <p className="text-masabrown text-sm text-justify md:flex-1 md:text-base sm:text-sm line-clamp-3"> Description de l'oeuvre</p>
+                                            <button 
+                                                onClick={() => setIsCreateArtworkOpen(true)}
+                                                className="bg-masabrown mx-auto px-2 py-1">
+                                                Ajouter
+                                            </button>
+                                            <div className="flex mt-auto gap-2 ">
+                                                <p className="text-[0.5rem] italic text-masabrown/70 md:text-sm"> Tags </p>
+                                            </div>
+                                        </div> 
+                                    </div>
+                                </div>
+
+                                <ArtworkCreateModal isOpen={isCreateArtworkOpen} 
+                                                    onClose={() => setIsCreateArtworkOpen(false)} 
+                                                    onSave={(createdArtwork: Artwork) => {setArtworks((prev) => [createdArtwork, ...prev]);
+                                                    }}>                                    
+                                </ArtworkCreateModal>
+
+                            </div>
+
+                            {/* Add new skill */}
+                            <div className="bg-yellow-100">
+                                add skill
+                            </div>
+
+                            {/* Add new social */}
+                            <div className="bg-yellow-100">
+                                add social
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Messages */}
+                    {dashboardCategory === DashboardCategory.MESSAGE && (
+                        <div>
+                            yo c'est message
+                        </div>
+                    )}
+
+                    {/* Stat */}
+                    {dashboardCategory === DashboardCategory.STAT && (
+                        <div>
+                            stat hehe
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     )
