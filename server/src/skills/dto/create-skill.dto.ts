@@ -9,8 +9,8 @@ export class CreateSkillDto{
 
     @IsOptional()
     @IsArray()
-    @IsString()
-    tags: string[];
+    @IsString({each: true})
+    tags?: string[];
 
     @IsBoolean()
     isVisible = true;
