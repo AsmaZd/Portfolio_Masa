@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { SocialsService } from './socials.service';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { AuthGuard } from '../auth/guards/auth.guard';
@@ -25,6 +25,13 @@ export class SocialsController {
     @Post()
     create(@Body() social: CreateSocialDto){
         return this.socialService.create(social);
+    }
+
+    @UseGuards(AuthGuard, RoleGuard)
+    @Roles('admin')
+    @Patch(':id')
+    update(@Param('id', ParseObjectIdPipe) id: string, @Body() social: CreateSocialDto){
+        return this.socialService.update(id, social);
     }
 
     @UseGuards(AuthGuard, RoleGuard)
