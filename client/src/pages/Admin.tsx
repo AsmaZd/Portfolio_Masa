@@ -18,6 +18,7 @@ import SkillCreateModal from "../components/create/SkillCreateModel";
 import type { Social } from "../types/socials";
 import SocialCreateModal from "../components/create/SocialCreateModel";
 import UpdateTab from "../components/admin/UpdateTab";
+import MessageTab from "../components/admin/MessageTab";
 
 enum DashboardCategory{
     UPDATE = "update",
@@ -183,9 +184,7 @@ export default function Admin(){
 
                     {/* Messages */}
                     {dashboardCategory === DashboardCategory.MESSAGE && (
-                        <div>
-                            yo c'est message
-                        </div>
+                        <MessageTab/>
                     )}
 
                     {/* Stat */}
