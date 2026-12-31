@@ -7,21 +7,36 @@ import ArtworkCreateModal from '../create/ArtworkCreateModel';
 import SkillCreateModal from '../create/SkillCreateModel';
 import { IoShareSocialSharp } from 'react-icons/io5';
 import SocialCreateModal from '../create/SocialCreateModel';
+import api from '../../api';
+import SocialEditModal from '../edits/SocialEditModel';
 
 
 export default function UpdateTab(){
 
+    const [socialList, setSocialList] = React.useState<Social[]>([]);
+    const [error, setError] = React.useState<string | null>(null);
+    const [loading, setLoading] = React.useState<boolean>(true);
     const [isCreateArtworkOpen, setIsCreateArtworkOpen] = React.useState<boolean>(false);
     const [isCreateSkillOpen, setIsCreateSkillOpen] = React.useState<boolean>(false);
     const [isCreateSocialOpen, setIsCreateSocialOpen] = React.useState<boolean>(false);
+    const [isEditSocialOpen, setIsEditSocialOpen] = React.useState<boolean>(false);
+    const [selectedSocial, setSeletedSocial] = React.useState<Social>();
     const [artworks, setArtworks] = React.useState<Artwork[]>([]);
     const [skill, setSkills] = React.useState<Skill[]>([]);
     const [social, setSocials] = React.useState<Social[]>([]);
 
+    
+    React.useEffect(() => {
+        api.get('/socials')
+            .then((res) => setSocialList(res.data))
+            .catch((err) => setError(err))
+            .finally(() => setLoading(false));
+    }, [])
+
     return(
     
-        <div className="flex flex-col bg-red-100 gap-4
-                        md:grid md:grid-cols-2 md:items-center md:gap-10"
+        <div className="flex flex-col my-4 gap-4
+                        md:grid md:grid-cols-2 md:items-center md:gap-8"
         >
 
             {/* Add new artwork */}
@@ -34,7 +49,7 @@ export default function UpdateTab(){
                     <div className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] text-white bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
                         <img src={logoMasa} alt={"illustration_image"} 
                             loading="lazy" 
-                            className="w-full aspect-[6/5] object-contain bg-masabrown/50 inset-shadow-sm/40 inset-shadow-masabrown"></img>
+                            className="w-full aspect-[3/2] object-contain bg-masabrown/50 inset-shadow-sm/40 inset-shadow-masabrown"></img>
 
                         <div className="flex flex-col flex-1 gap-1 p-2">
                             <h1 className="font-bold text-masabrown md:text-xl"> Titre </h1>
@@ -125,37 +140,56 @@ export default function UpdateTab(){
             </div>
 
             {/* Update new social */}
-            <div className="flex flex-col h-full w-full mx-auto p-2 bg-masabrown/20 gap-2 md:w-[80%] md:p-4">
-                <p className="mx-auto text-masabrown/80 font-bold">
-                    Mes réseaux sociaux
-                </p>
-
-                <div className="w-[80%] mx-auto md:w-2/3">
-                    <div className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] text-white bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
+            {loading ? (
+                    <p> loading </p>
+                ) : error ? (
+                    <p> error </p>
+                ) : socialList ? (
+                <div className="flex flex-col h-full w-full mx-auto p-2 bg-masabrown/20 gap-2 md:w-[80%] md:p-4">
+                    <p className="mx-auto text-masabrown/80 font-bold">
+                        Mes réseaux sociaux
+                    </p>
+                    
+                    <div className="w-[80%] mx-auto md:w-2/3">
                         
-                        <div className="flex flex-col flex-1 gap-1 p-2">
-                            <h1 className="flex flex-row items-center font-bold text-masabrown gap-2 md:text-xl"> 
-                                <IoShareSocialSharp/>
-                                <p>Plateforme </p>
-                            </h1>
-                            <p className="text-masabrown text-sm text-justify md:text-base sm:text-sm line-clamp-3"> Pseudo </p>
-                            <p className="text-masabrown text-xs text-justify md:flex-1 md:text-base line-clamp-3"> Url </p>
-                            <button 
-                                onClick={() => setIsCreateSocialOpen(true)}
-                                className="bg-masabrown mt-auto mx-auto hover:bg-masabrown/80 px-2 py-1">
-                                Ajouter
-                            </button>
-                        </div> 
+                        <div 
+                            className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] overflow-y-auto scrollbar-thumb-masabrown/50 text-white py-8 gap-6">
+                            
+                            {socialList.map((social) => (
+                                <div key={social._id} className="flex flex-col flex-1 bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
+                                    <h1 className="flex flex-row items-center font-bold text-masabrown gap-2 md:text-xl"> 
+                                        <IoShareSocialSharp/>
+                                        <p> {social.plateform} </p>
+                                    </h1>
+                                    <p className="text-masabrown text-sm text-justify md:text-base sm:text-sm line-clamp-3"> {social.pseudo} </p>
+                                    <p className="text-masabrown text-xs text-justify md:flex-1 md:text-base line-clamp-3"> {social.url} </p>
+                                    <div className='flex flex-row mx-auto gap-4 m-2'>
+                                        <button 
+                                            onClick={() => {setIsEditSocialOpen(true); setSeletedSocial(social)}}
+                                            className="bg-masabrown hover:bg-masabrown/80 px-2 py-1">
+                                            Modifier
+                                        </button>
+                                        <button
+                                            className="bg-masabrown hover:bg-masabrown/80 px-2 py-1">
+                                            Supprimer
+                                        </button>
+                                    </div>
+                                </div> 
+                            ))} 
+
+                        </div>
                     </div>
+
+                    <SocialEditModal isOpen={isEditSocialOpen} 
+                                        currentSocial={selectedSocial}
+                                        onClose={() => {setIsEditSocialOpen(false); setSeletedSocial(null)}} 
+                                        onSave={(createdSocial: Social) => {setSocials((prev) => [createdSocial, ...prev]);
+                                        }}>                                    
+                    </SocialEditModal>
+
                 </div>
+            ) : null }
 
-                <SocialCreateModal isOpen={isCreateSocialOpen} 
-                                    onClose={() => setIsCreateSocialOpen(false)} 
-                                    onSave={(createdSocial: Social) => {setSocials((prev) => [createdSocial, ...prev]);
-                                    }}>                                    
-                </SocialCreateModal>
-
-            </div>
         </div>
     )
 }
