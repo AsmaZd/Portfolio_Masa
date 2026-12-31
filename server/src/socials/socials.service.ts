@@ -3,6 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Social } from './schemas/social.schema';
 import { Model } from 'mongoose';
 import { CreateSocialDto } from './dto/create-social.dto';
+import { UpdateSocialDto } from './dto/update-social.dto';
 
 @Injectable()
 export class SocialsService {
@@ -25,6 +26,14 @@ export class SocialsService {
     async create(social: CreateSocialDto): Promise<Social>{
         const createdSocial = await new this.socialModel(social);
         return createdSocial.save();
+    }
+
+    async update(id: string, social: UpdateSocialDto): Promise<Social | null>{
+        const updatedSocial = await this.socialModel.findByIdAndUpdate(id, social, {returnDocument: 'after'}).exec(); 
+        if(!updatedSocial){
+            throw new NotFoundException(`Social with the "${id}" ID, not found`);
+        }
+        return updatedSocial;
     }
 
     async delete(id: string): Promise<Social | null>{

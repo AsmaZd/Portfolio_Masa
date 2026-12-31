@@ -39,7 +39,7 @@ export const Carousel: React.FC<CarouselProps> = ({
       <button
         onClick={prev}
         aria-label='précédent'
-        className='absolute left-1 top-4/10 text-white/70 hover:text-white'>
+        className='absolute left-1 top-4/10 text-white/70 hover:text-white md:text-3xl'>
           <IoMdArrowDropleftCircle />
       </button>
 
@@ -47,7 +47,7 @@ export const Carousel: React.FC<CarouselProps> = ({
       <button
         onClick={next}
         aria-label='suivant'
-        className='absolute right-1 top-4/10 text-white/70 hover:text-white'>
+        className='absolute right-1 top-4/10 text-white/70 hover:text-white md:text-3xl'>
           <IoMdArrowDroprightCircle />
       </button>
 

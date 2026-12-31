@@ -133,7 +133,7 @@ export default function Gallery(){
                                             md:w-[20%]">
                                 <p className="flex justify-center font-bold text-masabrown"> T'es sur de toi ? </p>
                                 <div className="flex flex-row justify-center text-masabeige gap-4">
-                                    <button onClick={() => handleDelete(artwork._id)}
+                                    <button onClick={() => {handleDelete(artwork._id) ; setIsDeletePopUpOpen(false)}}
                                             className="bg-masabrown rounded-sm px-4 py-1 hover:bg-masabrown/70">
                                         Oui
                                     </button>
@@ -190,18 +190,24 @@ export default function Gallery(){
                     <div className="flex flex-row justify-evenly min-w-4/6 px-4 py-1 rounded-lg bg-masabeige gap-2">
 
                         <button onClick={() => handleCategoryChange(ArtworkCategory.ILLU)}
-                                className="hover:text-masabrown/50">
-                                illustration
+                                className={`hover:text-masabrown/50
+                                        ${category == "illustration" ? 'font-bold' : ''}`
+                                }>
+                                Illustration
                         </button>
                         <p className="text-white font-bold">|</p>
                         <button onClick={() => handleCategoryChange(ArtworkCategory.DESIGN)} 
-                                className="hover:text-masabrown/50">
-                                design
+                                className={`hover:text-masabrown/50
+                                        ${category == "design" ? 'font-bold' : ''}`
+                                }>
+                                Design
                         </button>
                         <p className="text-white font-bold">|</p>
                         <button onClick={() => handleCategoryChange(ArtworkCategory.CROCHET)}
-                                className="hover:text-masabrown/50">
-                                crochet
+                                className={`hover:text-masabrown/50
+                                        ${category == "crochet" ? 'font-bold' : ''}`
+                                }>
+                                Crochet
                         </button>
                     </div>
                 </nav>
