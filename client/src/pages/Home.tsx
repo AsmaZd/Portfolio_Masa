@@ -113,7 +113,7 @@ export default function Home(){
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="flex items-center hover:text-masabrown/50 gap-2">
-                                    {SOCIAL_ICONS[social.plateform.toLowerCase()] ?? social.plateform}
+                                    {SOCIAL_ICONS[social.plateform.toLowerCase()] ?? social.plateform }
                                     {social.pseudo}
                                     </a>
                                     <p>description</p>

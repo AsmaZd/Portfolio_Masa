@@ -9,11 +9,14 @@ import logoMasa from '../assets/logos/logo.svg'
 import { FaStar } from "react-icons/fa";
 import { FaPen } from "react-icons/fa6";
 import { FaPowerOff } from "react-icons/fa";
+import { IoShareSocialSharp } from "react-icons/io5";
 import Card from "../components/cards/Card";
 import ArtworkCreateModal from "../components/create/ArtworkCreateModel";
 import type { Artwork } from "../types/artwork";
 import type { Skill } from "../types/skill";
 import SkillCreateModal from "../components/create/SkillCreateModel";
+import type { Social } from "../types/socials";
+import SocialCreateModal from "../components/create/SocialCreateModel";
 
 enum DashboardCategory{
     UPDATE = "update",
@@ -29,8 +32,10 @@ export default function Admin(){
     const [dashboardCategory, setDashboardCategory] = React.useState<DashboardCategory>(DashboardCategory.UPDATE)
     const [isCreateArtworkOpen, setIsCreateArtworkOpen] = React.useState<boolean>(false);
     const [isCreateSkillOpen, setIsCreateSkillOpen] = React.useState<boolean>(false);
+    const [isCreateSocialOpen, setIsCreateSocialOpen] = React.useState<boolean>(false);
     const [artworks, setArtworks] = React.useState<Artwork[]>([]);
-    const [skilld, setSKills] = React.useState<Skill[]>([]);
+    const [skill, setSkills] = React.useState<Skill[]>([]);
+    const [social, setSocials] = React.useState<Social[]>([]);
     const [feedback, setFeedback] = React.useState<"success" | "error" | null>(null)
 
 
@@ -237,7 +242,7 @@ export default function Admin(){
 
                                 <SkillCreateModal isOpen={isCreateSkillOpen} 
                                                     onClose={() => setIsCreateSkillOpen(false)} 
-                                                    onSave={(createdSkill: Skill) => {setSKills((prev) => [createdSkill, ...prev]);
+                                                    onSave={(createdSkill: Skill) => {setSkills((prev) => [createdSkill, ...prev]);
                                                     }}>                                    
                                 </SkillCreateModal>
 
@@ -253,25 +258,59 @@ export default function Admin(){
                                     <div className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] text-white bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
                                         
                                         <div className="flex flex-col flex-1 gap-1 p-2">
-                                            <h1 className="font-bold text-masabrown md:text-xl"> Titre </h1>
-                                            <p className="text-masabrown text-sm text-justify md:flex-1 md:text-base sm:text-sm line-clamp-3"> Description de la capacité</p>
+                                            <h1 className="flex flex-row items-center font-bold text-masabrown gap-2 md:text-xl"> 
+                                                <IoShareSocialSharp/>
+                                                <p>Plateforme </p>
+                                            </h1>
+                                            <p className="text-masabrown text-sm text-justify md:text-base sm:text-sm line-clamp-3"> Pseudo </p>
+                                            <p className="text-masabrown text-xs text-justify md:flex-1 md:text-base line-clamp-3"> Url </p>
                                             <button 
-                                                onClick={() => setIsCreateSkillOpen(true)}
+                                                onClick={() => setIsCreateSocialOpen(true)}
                                                 className="bg-masabrown mt-auto mx-auto hover:bg-masabrown/80 px-2 py-1">
                                                 Ajouter
                                             </button>
-                                            <div className="flex mt-auto gap-2 ">
-                                                <p className="text-[0.5rem] italic text-masabrown/70 md:text-sm"> Tags </p>
-                                            </div>
                                         </div> 
                                     </div>
                                 </div>
 
-                                <SkillCreateModal isOpen={isCreateSkillOpen} 
-                                                    onClose={() => setIsCreateSkillOpen(false)} 
-                                                    onSave={(createdSkill: Skill) => {setSKills((prev) => [createdSkill, ...prev]);
+                                <SocialCreateModal isOpen={isCreateSocialOpen} 
+                                                    onClose={() => setIsCreateSocialOpen(false)} 
+                                                    onSave={(createdSocial: Social) => {setSocials((prev) => [createdSocial, ...prev]);
                                                     }}>                                    
-                                </SkillCreateModal>
+                                </SocialCreateModal>
+
+                            </div>
+
+                            {/* Update new social */}
+                            <div className="flex flex-col h-full w-full mx-auto p-2 bg-masabrown/20 gap-2 md:w-[80%] md:p-4">
+                                <p className="mx-auto text-masabrown/80 font-bold">
+                                    Mes réseaux sociaux
+                                </p>
+
+                                <div className="w-[80%] mx-auto md:w-2/3">
+                                    <div className="flex flex-col w-full aspect-[8/10] md:aspect-[6/7] text-white bg-masabeige rounded-lg shadow-lg shadow-masabrown/50 p-2">
+                                        
+                                        <div className="flex flex-col flex-1 gap-1 p-2">
+                                            <h1 className="flex flex-row items-center font-bold text-masabrown gap-2 md:text-xl"> 
+                                                <IoShareSocialSharp/>
+                                                <p>Plateforme </p>
+                                            </h1>
+                                            <p className="text-masabrown text-sm text-justify md:text-base sm:text-sm line-clamp-3"> Pseudo </p>
+                                            <p className="text-masabrown text-xs text-justify md:flex-1 md:text-base line-clamp-3"> Url </p>
+                                            <button 
+                                                onClick={() => setIsCreateSocialOpen(true)}
+                                                className="bg-masabrown mt-auto mx-auto hover:bg-masabrown/80 px-2 py-1">
+                                                Ajouter
+                                            </button>
+                                        </div> 
+                                    </div>
+                                </div>
+
+                                <SocialCreateModal isOpen={isCreateSocialOpen} 
+                                                    onClose={() => setIsCreateSocialOpen(false)} 
+                                                    onSave={(createdSocial: Social) => {setSocials((prev) => [createdSocial, ...prev]);
+                                                    }}>                                    
+                                </SocialCreateModal>
 
                             </div>
                         </div>
