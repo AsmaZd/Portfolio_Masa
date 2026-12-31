@@ -19,6 +19,7 @@ import type { Social } from "../types/socials";
 import SocialCreateModal from "../components/create/SocialCreateModel";
 import UpdateTab from "../components/admin/UpdateTab";
 import MessageTab from "../components/admin/MessageTab";
+import StatTab from "../components/admin/StatTab";
 
 enum DashboardCategory{
     UPDATE = "update",
@@ -189,9 +190,7 @@ export default function Admin(){
 
                     {/* Stat */}
                     {dashboardCategory === DashboardCategory.STAT && (
-                        <div>
-                            stat hehe
-                        </div>
+                        <StatTab/>
                     )}
                 </div>
             </div>
