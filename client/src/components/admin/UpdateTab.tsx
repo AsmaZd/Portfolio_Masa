@@ -20,6 +20,7 @@ export default function UpdateTab(){
     const [isCreateSkillOpen, setIsCreateSkillOpen] = React.useState<boolean>(false);
     const [isCreateSocialOpen, setIsCreateSocialOpen] = React.useState<boolean>(false);
     const [isEditSocialOpen, setIsEditSocialOpen] = React.useState<boolean>(false);
+    const [isDeleteSocialPopUpOpen, setIsDeleteSocialPopUpOpen] = React.useState<boolean>(false);
     const [selectedSocial, setSeletedSocial] = React.useState<Social>();
     const [artworks, setArtworks] = React.useState<Artwork[]>([]);
     const [skill, setSkills] = React.useState<Skill[]>([]);
@@ -32,6 +33,15 @@ export default function UpdateTab(){
             .catch((err) => setError(err))
             .finally(() => setLoading(false));
     }, [])
+
+    const handleDeleteSocial = (id: string) => {
+        try{
+            api.delete(`socials/${id}`);
+            setSocialList(prev => prev.filter(social => social._id !== id));
+        } catch(err) {
+            console.log("Ce réseau social ne s'est pas supprimé", err)
+        }
+    }
 
     return(
     
@@ -109,7 +119,7 @@ export default function UpdateTab(){
             {/* Add new social */}
             <div className="flex flex-col h-full w-full mx-auto p-2 bg-masabrown/20 gap-2 md:w-[80%] md:p-4">
                 <p className="mx-auto text-masabrown/80 font-bold">
-                    Réseaux sociaux
+                    Ajouter un réseau social
                 </p>
 
                 <div className="w-[80%] mx-auto md:w-2/3">
@@ -170,9 +180,27 @@ export default function UpdateTab(){
                                             Modifier
                                         </button>
                                         <button
+                                            onClick={() => setIsDeleteSocialPopUpOpen(true)}
                                             className="bg-masabrown hover:bg-masabrown/80 px-2 py-1">
                                             Supprimer
                                         </button>
+
+                                        {isDeleteSocialPopUpOpen && (
+                                            <div className="fixed inset-0 flex flex-col m-auto justify-center w-[90%] aspect-[5/3] bg-masabeige border-2 border-masabrown rounded-lg z-50 gap-2
+                                                            md:w-[20%]">
+                                                <p className="flex justify-center font-bold text-masabrown"> T'es sur de toi ? </p>
+                                                <div className="flex flex-row justify-center text-masabeige gap-4">
+                                                    <button onClick={() => {handleDeleteSocial(social._id) ; setIsDeleteSocialPopUpOpen(false)}}
+                                                            className="bg-masabrown rounded-sm px-4 py-1 hover:bg-masabrown/70">
+                                                        Oui
+                                                    </button>
+                                                    <button onClick={() => setIsDeleteSocialPopUpOpen(false)}
+                                                            className="bg-masabrown rounded-sm px-4 py-1 hover:bg-masabrown/70">
+                                                        Non 
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </div> 
                             ))} 
@@ -186,6 +214,8 @@ export default function UpdateTab(){
                                         onSave={(createdSocial: Social) => {setSocials((prev) => [createdSocial, ...prev]);
                                         }}>                                    
                     </SocialEditModal>
+
+                    
 
                 </div>
             ) : null }
